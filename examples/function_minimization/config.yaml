@@ -1,0 +1,31 @@
+# Configuration for function minimization example
+max_iterations: 100
+checkpoint_interval: 10
+
+# LLM configuration
+llm:
+  primary_model: "gpt-4"
+  primary_model_weight: 0.8
+  secondary_model: "gpt-3.5-turbo"
+  secondary_model_weight: 0.2
+  api_base: "https://api.openai.com/v1"
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 120
+
+# Prompt configuration
+prompt:
+  system_message: "You are an expert programmer specializing in optimization algorithms. Your task is to improve a function minimization algorithm to find the global minimum of a complex function with many local minima."
+
+# Database configuration
+database:
+  population_size: 50
+  archive_size: 20
+  num_islands: 3
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+
+# Evaluator configuration
+evaluator:
+  timeout: 60
+  parallel_evaluations: 3

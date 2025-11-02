@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alphaevolve"
+dynamic = ["version"]
+description = "Recreation of OpenEvolve - Evolutionary coding agent"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Francesco Giannicola"}
+]
+dependencies = [
+    "numpy>=1.22.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+openevolve-run = "openevolve.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["openevolve*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "openevolve._version.__version__"}
